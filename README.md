@@ -1,0 +1,66 @@
+# Fundamental Limits of Single-Run Shor, 2x Sharpened Adaptive Floors, 6-Symmetry Windowing, and Non-Heuristic Lattice/Exception Certification (Lean 4)
+
+A complete, sorry-free Lean 4 (`v4.35.0` + Mathlib) formalization proving nine unconditional theorems on information-theoretic limits of single- and multi-run linear Shor algorithms, Eisenstein 6-symmetry unit-orbit and mixed-radix windowing, coherent approximate-addition certificates, flagged-run decoding, and non-heuristic elliptic-curve exception and lattice recovery in relation to Guang, Xiong, Chen, and Gao ([arXiv:2611.31585](https://arxiv.org/abs/2611.31585), 2026).
+
+This repository also explicitly closes **Caveat #2** (replacing the Gaussian-heuristic volume-quotient proxy with unconditional BDD/CVP and polynomial-time LLL + Babai recovery bounds) and **Caveat #3** (modeling the exact incomplete-Weierstrass affine addition exception locus `A = 0 ∨ B = 0 ∨ A = B ∨ A = -B`) identified in the companion formalization [`windowed-shor-ecc-lean`](https://github.com/sorukumar/windowed-shor-ecc-lean), helping anchor post-quantum migration timelines and security margins for real-world elliptic-curve infrastructure (`secp256k1`) with machine-checked bounds rather than heuristics.
+
+Of the nine compared theorems in [`Challenge.lean`](Challenge.lean):
+- **Four formalize results from `arXiv:2611.31585`** (Theorems 2, 4, 5, and 6: multi-run list-decoding Fano frontier and convex budget vertex extremality; Eisenstein unit-orbit and mixed-radix window table counts; coherent outcome lower bound Lemma 1, root-sign Parseval identity, and ideal-run coupling Lemma 2; and flagged-run without-replacement monotonicity, Theorem 3 multinomial dominance, and harness dominance);
+- **One combines `arXiv:2611.31585` Theorem 1 & Corollary 2 with an original arbitrary-group and composite-modulus master bound** (Theorem 1);
+- **Four are original theorems** (Theorems 3, 7, 8, and 9: a factor-of-2 sharpened adaptive multi-run distinguishing bound with exact `N = 2` POVM tightness; exact incomplete-Weierstrass affine exception propagation; unconditional zero-heuristic BDD/CVP unique recovery on `secp256k1`; and unconditional polynomial-time LLL + Babai exact recovery on `secp256k1`).
+
+## Summary of Compared Theorems
+
+| # | Lean Declaration (`Solution.lean`) | Provenance | Formalized Statement |
+|---|---|---|---|
+| 1 | `ShorECDLPLimits.collision_multiplicity_holevo_master` | **Mixed** (formalizes `arXiv:2611.31585` Thm 1 & Cor 2 + **Original** arbitrary-group & composite-modulus master) | Exact matrix Rényi-2 trace identity $\operatorname{Tr}(\rho_d^2 \sigma^{-1}) = 1 + x_d$; exact spectral relative-entropy identity $D(\rho_d \Vert \sigma) = \sum_F W_F \ln W_F - \sum_k \pi_k \ln \pi_k \le \ln(1 + x_d)$; arbitrary-group master Holevo bound $\mathbb{E}_d[D(\rho_d \Vert \sigma)] \le \ln(1 + (N-1)B/|D|)$ whenever $c(k,l) \le B$ for $k \neq l$; and explicit corollaries for (a) prime fields (`arXiv:2611.31585` Thm 1, $B = 1$), (b) affine quotient groups $\Gamma$ (`arXiv:2611.31585` Cor 2, $B = |\Gamma|$), and (c) composite cyclic groups $\mathbb{Z}/M\mathbb{Z}$ ($B = g_{\max}$, with $g_{\max} \ge \gcd(v_k - v_l, M)$ when $v_k \ne v_l$, and $u_k \ne u_l$ when $v_k = v_l$). |
+| 2 | `ShorECDLPLimits.fano_multirun_and_convex_budget_frontier` | **Formalizes** `arXiv:2611.31585` Cor 1 & App. A.5 | Proves $h_2(p) \le 1$ and the list-decoding Fano inequality $P_{\mathrm{succ}} \le (\sum_t \log_2(1 + (N_t - 1)/r) + 1) / (\log_2 r - \log_2 K)$; proves convexity and monotonicity of $f(y) = \log_2(1 + (2^{16 + 16 y/v} - 1)/r)$; proves full polytope vertex extremality $\sum_{i=1}^R f(y_i) \le k f(y_{\max}) + f(V - k y_{\max}) + (R - k - 1) f(0)$ on $\{0 \le y_i \le y_{\max}, \sum y_i \le V\}$; and certifies for `secp256k1` ($K = 2^{80}, P = 99/100, V = 30 B_0$) that $D = 258.9$ bits is strictly insufficient at $R = 55$ ($D > 258.9$ required) while leftover plus $2^{40}$ zero-volume runs add $< 2^{-70}$ bits. The multi-run list-decoding Fano inequality enters as an explicit conditional-entropy hypothesis (per-run additivity is not re-derived here). |
+| 3 | `ShorECDLPLimits.sharpened_adaptive_multirun_bound` | **Original** (strictly halves & tightens `arXiv:2611.31585` Thm 2) | Proves that every symmetric POVM effect $0 \le M \le I$ obeys $|\operatorname{Tr}(M(\rho_d - \sigma))| \le q_d = \sum_{j < k} \mathbf{1}[f_d(j)=f_d(k)]\sqrt{\pi_j \pi_k}$; proves $\sum_{j<k}\sqrt{\pi_j \pi_k} = (L - 1)/2 \le (N - 1)/2$ with $L = (\sum \sqrt{\pi_k})^2 \le N$; proves $\mathbb{E}_d[q_d] \le (L - 1)/(2r) \le (N - 1)/(2r)$; proves exact tightness at $N = 2$ via $M_2 = \frac{1}{2}\begin{pmatrix}1 & 1\\ 1 & 1\end{pmatrix}$ achieving $\operatorname{Tr}(M_2(\rho - \sigma)) = 1/2$; and derives the sharpened adaptive hybrid bound $P_{\mathrm{succ}} \le K/r + R(N-1)/(2r)$ (a full $+1$ bit/run above `arXiv:2611.31585` Thm 2). |
+| 4 | `ShorECDLPLimits.unit_orbit_and_mixed_radix_eisenstein_tables` | **Formalizes** `arXiv:2611.31585` §5.2 & App. D | Formalizes $\mathbb{Z}[\omega]$ ($\omega^2 + \omega + 1 = 0$), its 6-element unit group $U$, and $7 = (3 + \omega)(2 - \omega)$; proves $6 \mid (4^W - 4)$ and exact orbit count $(4^W - 4)/6 + 2$ on $\mathbb{Z}[\omega]/(2^W)$ for all $W \ge 1$ (`10924` at $W = 8$, `43692` at $W = 9$); proves explicit CRT surjectivity and exact kernel characterization $\mathbb{Z}[\omega]/(q \cdot 2^W) \simeq \mathbb{Z}_7 \times \mathbb{Z}[\omega]/(2^W)$ (size $7 \cdot 4^W$) for both $q = 3 + \omega$ and $q = 2 - \omega$; and proves exact mixed-radix orbit count $(7 \cdot 4^W - 4)/6 + 2$ (`19116` at $W = 7$). |
+| 5 | `ShorECDLPLimits.coherent_outcome_lower_bound_and_coupling` | **Formalizes** `arXiv:2611.31585` Lemmas 1–2 (`lem:outcome`, `lem:coupling`) | Proves the exact branch phase identity $\gamma_x \mathbf{1}[\mathrm{good}] = 1 - N_{\mathrm{DO}} - 2 N_{\mathrm{P}} + \mathrm{corr}_x + \mathrm{rec}_x$ with $\mathrm{corr}_x \ge 0$ and $\mathrm{corr}_x = 0$ for $N_{\mathrm{DO}} + N_{\mathrm{P}} \le 1$; proves coherent averaging + Jensen $\mathbb{E}|\hat A|^2 \ge \frac{1}{r}\max(g_0 \kappa - e_0, 0)^2$; proves exact $\mathbb{Z}_r$ Parseval identity $\sum_u |\hat A(u)|^2 = \sum_P |A(P)|^2$ for root-sign last additions; and constructs an explicit joint coupling law with exact ideal/real marginals and pointwise good-run law $P_I(o', u)K(o', u)$ (total good-run probability $1 - \Delta_0 = \sum_{o,u} P_I(o,u)K(o,u)$). |
+| 6 | `ShorECDLPLimits.flagged_run_decoder_certification` | **Formalizes** `arXiv:2611.31585` Thm 3 & App. B.3–B.4 | Proves exact without-replacement miss-probability monotonicity in $M$, yielding flagging monotonicity $q(b - 1, R' - 1) \le q(b, R')$; proves binomial and multinomial worst-case stochastic dominance under flagging ($\varphi \ge \varphi_{\mathrm{LB}}$); derives the Theorem 3 multinomial decoder failure ceiling $\sum_{n_F + n_N \le R} \mathrm{Mult}(n_F, n_N; R, \varphi_{\mathrm{LB}}, \Delta_0 - \varphi_{\mathrm{LB}}) q(n_N, R - n_F) + f_{\mathrm{good}}$; and proves harness dominance for arbitrary good-subset decoding count $D$. The starting union bound at the true flagging rate $\varphi$ enters as an explicit hypothesis. |
+| 7 | `ShorECDLPLimits.exact_weierstrass_affine_exception_propagation` | **Original** (closes Caveat #3 of `windowed-shor-ecc-lean`) | Over any finite additive abelian group $G$ of odd prime order $r > 2$ under uniform random start $R_0 \in G$ and any $c \in (\mathbb{Z}/r\mathbb{Z})^\times$: for every $S_w \in G$ and $T_w \neq 0$, proves $B_w = c \cdot T_w \neq 0$ and exact exception count $3$ (exact probability $3/r$) for $A_w \in \{0, B_w, -B_w\}$; proves $L$-addition path union bound $\le 3L/r$; proves pure-state trace-distance bounds across conditioned ($= \sqrt{p}$), orthogonal ($\le \sqrt{2p}$), and arbitrary adversarial ($\le 2\sqrt{p}$) error regimes; and certifies `< 2^{-122}` on `secp256k1` for all $L \le 32$. |
+| 8 | `ShorECDLPLimits.unconditional_bdd_cvp_unique_recovery` | **Original** (closes Caveat #2 for exact CVP / enumeration) | **Zero Gaussian heuristic:** for any prime $r$, $n \ge 1$, and symmetric modular error bound $E$ ($4E < r$), proves the fraction of uniform $z \in (\mathbb{Z}/r\mathbb{Z})^n$ admitting any false key $d' \neq d$ within modular distance $E$ is at most $(r - 1)((4E + 1)/r)^n$. Certifies `secp256k1` unique recovery probability $\ge 1 - 2^{-20}$ at $(n = 19, E \le r/2^{17})$, $(n = 20, E \le r/2^{16})$, $(n = 28, E \le r/2^{12})$, and $(n = 34, E \le r/2^{11})$. |
+| 9 | `ShorECDLPLimits.unconditional_lll_babai_polytime_recovery` | **Original** (closes Caveat #2 for polytime LLL + Babai) | **Zero Gaussian heuristic:** in `EuclideanSpace ℝ (Fin m)`, formalizes Gram–Schmidt orthogonalization and Babai's nearest-plane algorithm (1986), proving exact recovery whenever $|\langle e, b_j^* \rangle| < \frac{1}{2}\Vert b_j^* \Vert^2$ (or $\Vert e \Vert < \frac{1}{2}\min_j \Vert b_j^* \Vert$); proves the LLL Lovász lower bound $\Vert b_j^* \Vert^2 \ge \alpha^{-j} \Vert b_0^* \Vert^2$ and $\min_j \Vert b_j^* \Vert \ge \alpha^{-(m-1)/2} \lambda_1(\Lambda)$ ($\alpha = (\delta - 1/4)^{-1}$); proves unconditional $\lambda_1$ lower bounds for both the $(n+1)$-dimensional scaled HNP lattice $\Lambda(z, r, W)$ ($0 < T < \min(r, rW)$) and the $n$-dimensional HNP lattice $\Lambda_z$ ($0 < T < r$); and certifies concrete unconditional `secp256k1` LLL + Babai recovery $\ge 1 - 2^{-20}$ at $(n = 25, E \le r/2^{22}, \delta = 39/40)$ and $(n = 25, E \le r/2^{29}, \delta = 3/4)$. |
+
+## Repository Structure
+
+- [`Challenge.lean`](Challenge.lean) — Self-contained Mathlib-only specification (294 lines, 24.8 KiB, zero custom `structure`/`inductive`/`class` declarations) stating all nine theorems.
+- [`Solution.lean`](Solution.lean) — Top-level entry point exporting complete proofs of all nine theorems with no placeholders.
+- `ShorECDLPLimits/`:
+  - [`Defs.lean`](ShorECDLPLimits/Defs.lean) — Core definitions mirrored from `Challenge.lean`.
+  - [`Thm1.lean`](ShorECDLPLimits/Thm1.lean) — Theorem 1 (matrix Rényi-2 trace, spectral relative entropy, arbitrary-group/prime-field/affine-quotient/composite-modulus Holevo master).
+  - [`Thm2.lean`](ShorECDLPLimits/Thm2.lean) — Theorem 2 (binary entropy, list-decoding Fano, convexity, polytope vertex extremality, `secp256k1` budget floor).
+  - [`Thm3.lean`](ShorECDLPLimits/Thm3.lean) — Theorem 3 (POVM off-diagonal trace bound, Cauchy–Schwarz pair sum, `N = 2` tightness, factor-of-2 sharpened adaptive hybrid bound).
+  - [`Thm4.lean`](ShorECDLPLimits/Thm4.lean) — Theorem 4 (Eisenstein unit-orbit and mixed-radix CRT & table cardinalities).
+  - [`Thm5.lean`](ShorECDLPLimits/Thm5.lean) — Theorem 5 (branch phase identity, Jensen coherent outcome bound, `ZMod r` Parseval identity, explicit ideal-run coupling).
+  - [`Thm6.lean`](ShorECDLPLimits/Thm6.lean) — Theorem 6 (without-replacement flagging monotonicity, binomial & multinomial stochastic dominance, Theorem 3 & harness dominance).
+  - [`Thm7.lean`](ShorECDLPLimits/Thm7.lean) — Theorem 7 (exact `3/r` Weierstrass affine exception propagation, pure-state trace-distance regimes, `secp256k1` bound `< 2^{-122}`).
+  - [`Thm8.lean`](ShorECDLPLimits/Thm8.lean) — Theorem 8 (unconditional zero-heuristic BDD/CVP unique recovery & `secp256k1` certification).
+  - [`Thm9.lean`](ShorECDLPLimits/Thm9.lean) — Theorem 9 (Babai nearest-plane exact recovery, LLL Lovász lower bound, unconditional HNP `λ_1` bounds, `secp256k1` certification).
+- [`PAPER.md`](PAPER.md) — Human-readable mathematical write-up of all proofs, provenance, scope, and references.
+- [`comparator.json`](comparator.json) & [`formalization.yaml`](formalization.yaml) — Palomar verification and v0.4 metadata manifests.
+- [`CITATION.cff`](CITATION.cff) & [`.zenodo.json`](.zenodo.json) — Citation and archival metadata.
+
+## Local Verification
+
+Requirements: Lean 4 `v4.35.0` (installed via `elan`).
+
+```bash
+# 1. Fetch prebuilt Mathlib oleans and build all targets
+lake exe cache get
+lake build --wfail
+
+# 2. Local Comparator pre-check
+lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
+```
+
+All nine compared declarations compile cleanly under Lean `v4.35.0` (`lake build --wfail` exits 0 with 0 errors and 0 warnings), depend strictly on the three standard Lean axioms `[propext, Classical.choice, Quot.sound]` (`#print axioms`), contain 0 `sorry`, 0 `admit`, and 0 `native_decide` outside `Challenge.lean`, and passed a local pre-submission check with `lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox` printing `Your solution is okay!`.
+
+## Methodology & Verification
+
+Problem formulation, theorem specification, literature alignment, and final technical review were led by Saurabh Kumar, using AI-assisted Lean 4 proving and audit tools (Claude Code / Opus and Antigravity / Gemini) under author direction to explore proof strategies, draft formal proofs, and cross-check edge cases. Every theorem is independently verified by the Lean 4 kernel (`v4.35.0`) and multi-kernel Comparator with zero `sorry` and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+
+## License
+
+Licensed under the Apache License 2.0 ([LICENSE](LICENSE)).

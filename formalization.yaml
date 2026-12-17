@@ -1,0 +1,436 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Fundamental Limits of Single-Run Shor, 2x Sharpened Adaptive Floors, 6-Symmetry Windowing, and Non-Heuristic Lattice/Exception Certification"
+  description: >-
+    Establishes machine-checked quantum-cryptanalysis resource floors and
+    non-heuristic recovery bounds to ground post-quantum migration timelines
+    and security margins for elliptic-curve infrastructure such as secp256k1.
+    Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving nine
+    unconditional theorems on information-theoretic limits of single- and
+    multi-run linear Shor algorithms, Eisenstein 6-symmetry unit-orbit and
+    mixed-radix windowing, coherent approximate-addition certificates,
+    flagged-run decoding, and non-heuristic elliptic-curve exception and
+    lattice recovery in relation to Guang, Xiong, Chen, and Gao
+    (arXiv:2611.31585). Of the nine compared theorems, four formalize results
+    from arXiv:2611.31585 (Theorems 2, 4, 5, and 6), one combines
+    arXiv:2611.31585 Theorem 1 and Corollary 2 with an original arbitrary-group
+    and composite-modulus collision-multiplicity Holevo master bound
+    (Theorem 1), and four are original theorems (Theorems 3, 7, 8, and 9) that
+    also close Caveats #2 and #3 of the companion formalization
+    windowed-shor-ecc-lean (shor-windowed-priming-lean).
+    Mixed theorem (1 theorem):
+    (1) `collision_multiplicity_holevo_master`: proves the exact matrix
+    Renyi-2 trace identity Tr(rho_d^2 sigma^(-1)) = 1 + x_d, the exact spectral
+    relative-entropy identity D(rho_d || sigma) = sum_F W_F log W_F - sum_k
+    pi_k log pi_k <= log(1 + x_d), an original arbitrary-group master bound
+    E_d[D(rho_d || sigma)] <= log(1 + (N - 1) B / |D|) whenever c(k, l) <= B
+    for all k != l, and explicit corollaries for prime fields (formalizing
+    arXiv:2611.31585 Theorem 1, B = 1), affine quotient groups Gamma
+    (formalizing arXiv:2611.31585 Corollary 2, B = |Gamma|), and composite
+    cyclic groups ZMod M (original, B = g_max with g_max >= gcd(v_k - v_l, M)
+    whenever v_k != v_l, and u_k != u_l whenever v_k = v_l).
+    Formalizations of arXiv:2611.31585 (4 theorems):
+    (2) `fano_multirun_and_convex_budget_frontier`: formalizes arXiv:2611.31585
+    Corollary 1 and Appendix A.5, proving binEntropy p <= 1, the multi-run
+    list-decoding Fano inequality, convexity and monotonicity of infoBits, full
+    polytope vertex extremality on {0 <= y_i <= y_max, sum y_i <= V}, and
+    secp256k1 budget-floor certification (D = 258.9 bits strictly insufficient
+    at R = 55, K = 2^80, P = 99/100; leftover plus 2^40 zero-volume runs add
+    strictly less than 2^(-70) bits at V = 30 B_0);
+    (4) `unit_orbit_and_mixed_radix_eisenstein_tables`: formalizes
+    arXiv:2611.31585 Section 5.2 and Appendix D for Z[omega] (omega^2 + omega +
+    1 = 0), its 6-element unit group U, splitting 7 = (3 + omega)(2 - omega),
+    exact orbit count (4^W - 4)/6 + 2 on Z[omega]/(2^W) (10924 at W = 8, 43692
+    at W = 9), explicit CRT surjectivity and exact kernel characterization for
+    Z[omega]/(q * 2^W) ~= ZMod 7 x Z[omega]/(2^W) for q in {3 + omega, 2 -
+    omega}, and exact mixed-radix orbit count (7 * 4^W - 4)/6 + 2 (19116 at
+    W = 7);
+    (5) `coherent_outcome_lower_bound_and_coupling`: formalizes
+    arXiv:2611.31585 Lemmas 1 and 2 (lem:outcome and lem:coupling, Appendix
+    B.1-B.2), proving the exact branch phase identity, coherent amplitude
+    averaging + Jensen outcome lower bound (1/r) * max(g_0 * kappa - e_0, 0)^2,
+    exact ZMod r Parseval identity for root-sign last additions, and an
+    explicit joint coupling law with exact ideal/real marginals and pointwise
+    good-run law P_I(o', u) K(o', u) (summing to 1 - Delta_0);
+    (6) `flagged_run_decoder_certification`: formalizes arXiv:2611.31585
+    Theorem 3 and Appendix B.3-B.4, proving exact without-replacement
+    miss-probability monotonicity in M, flagging monotonicity q(b - 1, R' - 1)
+    <= q(b, R'), binomial and multinomial worst-case flagging dominance for
+    phi >= phi_LB, Theorem 3's multinomial failure ceiling, and harness
+    dominance for arbitrary good-subset decoding count D.
+    Original theorems (4 theorems):
+    (3) `sharpened_adaptive_multirun_bound`: strictly halves and tightens
+    arXiv:2611.31585 Theorem 2 by proving |Tr(M (rho_d - sigma))| <= q_d for
+    every symmetric POVM effect 0 <= M <= I, pairSum pi = (L - 1)/2 <= (N -
+    1)/2, E_d[q_d] <= (L - 1)/(2r) <= (N - 1)/(2r), exact N = 2 tightness via
+    M_2 = [[1/2, 1/2], [1/2, 1/2]], and the sharpened adaptive hybrid bound
+    P_succ <= K/r + R(N - 1)/(2r) (+1 bit/run over arXiv:2611.31585 Theorem 2);
+    (7) `exact_weierstrass_affine_exception_propagation`: closes Caveat #3 of
+    windowed-shor-ecc-lean, proving for any finite additive abelian group G of
+    odd prime order r > 2 under uniform R_0 and any c in (ZMod r)* exact
+    single-addition exception cardinality 3 (probability 3/r) for A_w in
+    {0, B_w, -B_w}, L-addition union bound <= 3L/r, pure-state trace-distance
+    propagation across conditioned (= sqrt(p)), orthogonal (<= sqrt(2p)), and
+    adversarial (<= 2 sqrt(p)) regimes, and secp256k1 bound < 2^(-122) for all
+    L <= 32;
+    (8) `unconditional_bdd_cvp_unique_recovery`: closes Caveat #2 for exact
+    CVP / enumeration with zero Gaussian heuristic, proving the unconditional
+    bad-z fraction bound (r - 1) * ((4E + 1)/r)^n for prime r and 4E < r, and
+    certifying secp256k1 unique recovery probability >= 1 - 2^(-20) at
+    (n = 19, E <= r/2^17), (n = 20, E <= r/2^16), (n = 28, E <= r/2^12), and
+    (n = 34, E <= r/2^11);
+    (9) `unconditional_lll_babai_polytime_recovery`: closes Caveat #2 for
+    polynomial-time LLL + Babai decoding with zero Gaussian heuristic,
+    formalizing Gram-Schmidt orthogonalization and Babai's nearest-plane
+    algorithm (1986) in EuclideanSpace R (Fin m), proving Babai exact recovery,
+    the LLL Lovasz lower bound, unconditional shortest-vector bounds on both
+    Lambda(z, r, W) (0 < T < min(r, rW)) and the n-dimensional HNP lattice
+    Lambda_z (0 < T < r), and concrete secp256k1 LLL + Babai recovery
+    certification >= 1 - 2^(-20) at (n = 25, E <= r/2^22, delta = 39/40) and
+    (n = 25, E <= r/2^29, delta = 3/4).
+  authors:
+    - "Saurabh Kumar"
+  responsible_maintainers:
+    - "Saurabh Kumar"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Fundamental Limits of Single-Run Shor, 2x Sharpened Adaptive Floors, 6-Symmetry Windowing, and Non-Heuristic Lattice/Exception Certification (original proofs and Lean 4 formalization)"
+    authors:
+      - "Saurabh Kumar"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). First presentation
+      and machine-checked proof of the original results in this submission:
+      (i) the arbitrary-group and composite cyclic-group ZMod M collision-
+      multiplicity Holevo master bound and operator-free spectral proof in
+      Theorem 1; (ii) the factor-of-2 sharpened adaptive multi-run POVM bound
+      P_succ <= K/r + R(N - 1)/(2r) with exact N = 2 tightness in Theorem 3;
+      (iii) exact incomplete-Weierstrass affine exception propagation (3/r,
+      3L/r, conditioned/orthogonal/adversarial pure-state trace-distance bounds,
+      and secp256k1 < 2^(-122) certification) in Theorem 7; (iv) unconditional
+      zero-heuristic BDD/CVP unique recovery and secp256k1 certifications in
+      Theorem 8; and (v) unconditional zero-heuristic polynomial-time LLL +
+      Babai recovery bounds on both Lambda(z, r, W) and Lambda_z with secp256k1
+      certifications in Theorem 9.
+    author_endorsement: "participated"
+  - title: "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1"
+    authors:
+      - "Yicheng Guang"
+      - "Yuliang Xiong"
+      - "Yueqi Chen"
+      - "Xun Gao"
+    id: "arXiv:2611.31585"
+    type: "paper"
+    location: "Sections 3 and 5; Theorems 1–3; Corollaries 1–2; Lemmas 1–2; Appendices A, B, and D"
+    relationship: "other"
+    note: >-
+      Primary paper formalized across Theorems 1, 2, 4, 5, and 6 (and strictly
+      sharpened by a factor of 2 in Theorem 3): Theorem 1 formalizes Theorem 1
+      and Corollary 2 alongside an original arbitrary-group / composite-modulus
+      master bound; Theorem 2 formalizes Corollary 1 and Appendix A.5; Theorem
+      3 strictly halves Theorem 2's adaptive term R(N - 1)/r to R(N - 1)/(2r);
+      Theorem 4 formalizes Section 5.2 and Appendix D Eisenstein unit-orbit and
+      mixed-radix table cardinalities; Theorem 5 formalizes Lemmas 1 and 2
+      (lem:outcome, root-sign Parseval, and lem:coupling); and Theorem 6
+      formalizes Theorem 3 and Appendix B.3–B.4 flagging monotonicity and
+      harness dominance.
+    author_endorsement: "not-contacted"
+  - title: "On Lovász' Lattice Reduction and the Nearest Lattice Point Problem"
+    authors:
+      - "László Babai"
+    id: "doi:10.1007/BF02579403"
+    type: "paper"
+    location: "Combinatorica 6(1), 1–13 (1986); formalized in Theorem 9, conjunct 1"
+    relationship: "other"
+    note: >-
+      Introduced the nearest-plane algorithm and its exact recovery condition
+      |inner e b*_j| < (1/2) ||b*_j||^2, formalized inside Theorem 9 conjunct 1
+      and combined with the LLL Lovasz bound and unconditional HNP shortest-
+      vector bounds.
+    author_endorsement: "not-contacted"
+  - title: "Factoring Polynomials with Rational Coefficients"
+    authors:
+      - "Arjen K. Lenstra"
+      - "Hendrik W. Lenstra, Jr."
+      - "László Lovász"
+    id: "doi:10.1007/BF01457454"
+    type: "paper"
+    location: "Mathematische Annalen 261, 515–534 (1982); Lovász lower bound formalized in Theorem 9, conjunct 2"
+    relationship: "other"
+    note: >-
+      Introduced LLL lattice basis reduction; Theorem 9 conjunct 2 formalizes
+      the Lovasz Gram-Schmidt norm lower bound ||b*_j||^2 >= alpha^(-j)
+      ||b*_0||^2 and min_j ||b*_j|| >= alpha^(-(m-1)/2) lambda_1(Lambda) for
+      arbitrary 1/4 < delta < 1.
+    author_endorsement: "not-contacted"
+  - title: "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies"
+    authors:
+      - "Tanuj Khattar"
+      - "Adam Zalcman"
+      - "Martin Ekerå"
+      - "Ryan Babbush"
+      - "Craig Gidney"
+    id: "arXiv:2612.13694"
+    type: "paper"
+    location: "Sections II.2–II.3 and IV.2"
+    relationship: "background"
+    note: >-
+      Background context for Caveats #2 (Gaussian-heuristic volume-quotient
+      proxy) and #3 (incomplete affine Weierstrass exception propagation)
+      identified in windowed-shor-ecc-lean and closed unconditionally here by
+      Theorems 7, 8, and 9.
+    author_endorsement: "not-contacted"
+  - title: "Revisiting Shor's quantum algorithm for computing general discrete logarithms"
+    authors:
+      - "Martin Ekerå"
+    id: "arXiv:1905.09084"
+    type: "paper"
+    location: "Sections 6.1–6.2"
+    relationship: "background"
+    note: >-
+      Background multi-run general-DLP tradeoff underlying both
+      arXiv:2611.31585 and the HNP lattice decoding analysis in Theorems 8–9.
+    author_endorsement: "not-contacted"
+  - title: "Faster Point Multiplication on Elliptic Curves with Efficient Endomorphisms"
+    authors:
+      - "Robert P. Gallant"
+      - "Robert J. Lambert"
+      - "Scott A. Vanstone"
+    id: "doi:10.1007/3-540-44647-8_11"
+    type: "paper"
+    location: "CRYPTO 2001, LNCS 2139, pp. 190–200 (2001)"
+    relationship: "background"
+    note: >-
+      Background reference for the GLV endomorphism ring Z[omega] on j = 0
+      curves such as secp256k1 used in Theorem 4.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "quant-ph"
+    - "cs.LO"
+    - "math.NT"
+    - "math.IT"
+  msc2020:
+    - "94A60"
+    - "81P68"
+    - "68V20"
+    - "11G20"
+    - "11H06"
+    - "94A17"
+
+status:
+  scope: >-
+    Complete, sorry-free formalization of all nine compared theorems in Lean
+    4.35.0 + Mathlib: four formalizations of arXiv:2611.31585 (Theorems 2, 4,
+    5, and 6), one mixed theorem combining arXiv:2611.31585 Theorem 1 &
+    Corollary 2 with an original arbitrary-group and composite-modulus Holevo
+    master bound (Theorem 1), and four original theorems (Theorems 3, 7, 8,
+    and 9).
+    Not formalized: primality of secp256k1_r, the curve group order identity
+    |E(F_p)| = secp256k1_r, general non-diagonal matrix logarithm / Klein's
+    inequality D(rho_bar || sigma) >= 0 (Theorem 1 proves the exact spectral
+    closed form D(rho_d || sigma) = sum_F W_F log W_F - sum_k pi_k log pi_k
+    directly), quantum circuit Toffoli/qubit gate counts from arXiv:2611.31585
+    Tables 2–3, Monte Carlo confidence intervals for f_DO / f_P / phi_LB, and
+    the polynomial-time runtime analysis of computing an LLL-reduced basis
+    (Theorem 9 proves exactness of Babai's nearest-plane algorithm and the LLL
+    Lovasz bound for any delta-LLL-reduced basis).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ShorECDLPLimits.collision_multiplicity_holevo_master"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.fano_multirun_and_convex_budget_frontier"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.sharpened_adaptive_multirun_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.unit_orbit_and_mixed_radix_eisenstein_tables"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.coherent_outcome_lower_bound_and_coupling"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.flagged_run_decoder_certification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.exact_weierstrass_affine_exception_propagation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.unconditional_bdd_cvp_unique_recovery"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ShorECDLPLimits.unconditional_lll_babai_polytime_recovery"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Author-led problem formulation, literature analysis of arXiv:2611.31585,
+        theorem specification and scoping, symbolic/numerical probe review,
+        verification-pipeline design, and final technical and editorial review
+        of all declarations and documentation.
+    - method: "agent"
+      models:
+        - "claude-opus"
+        - "gemini-4-neon-xhigh"
+      framework: "Claude Code CLI / Antigravity CLI"
+      tool_setup: >-
+        Author-directed Lean 4.35.0 + Mathlib formalization, tactic exploration,
+        and independent cross-model audit on a 12-core x86_64 Ubuntu server
+        (128 GiB RAM, CPU-only), verified mechanically via `lake build --wfail`,
+        `#print axioms`, and `lake comparator --paranoid`.
+      cost:
+        wall_time: "~2 hours across formalization, cross-model audit, and verification"
+        hardware: "12-core x86_64 Ubuntu server (128 GiB RAM, CPU-only)"
+      prompting_notes: >-
+        Developed under author direction from explicit theorem targets and
+        verified symbolic probes, followed by an independent cross-model cold
+        audit and targeted remediation of non-vacuity, citation, and
+        statement-prose alignment findings.
+  notes: >-
+    All nine compared declarations compile without `sorry`, `admit`, or
+    `native_decide` under Lean 4.35.0 (`lake build --wfail` with 0 errors and 0
+    warnings), depend strictly on `[propext, Classical.choice, Quot.sound]`,
+    and passed local verification with `lake comparator --config
+    comparator.json --paranoid --inadvisably-no-sandbox` (`Your solution is
+    okay!`; separate from any Palomar Registry verification).
+
+fidelity:
+  divergences: >-
+    (1) Theorem 1 (`collision_multiplicity_holevo_master`) proves the exact
+    matrix Renyi-2 trace identity Tr(rho_d^2 sigma^(-1)) = 1 + x_d and the
+    exact spectral closed form relEnt = sum_F W_F log W_F - sum_k pi_k log pi_k
+    <= log(1 + x_d) directly for real-valued fibre density matrices fibreMat
+    and diagonal reference refDiagMat, bypassing Petz operator monotonicity and
+    abstract matrix logarithms; the Holevo step chi <= E_d D(rho_d || sigma)
+    (Klein's inequality D(rho_bar || sigma) >= 0) is standard quantum
+    information theory not separately formalized as an operator inequality.
+    (2) Theorem 2 (`fano_multirun_and_convex_budget_frontier`) derives the
+    multi-run list-decoding Fano bound directly from the list-Fano conditional
+    entropy inequality and the proved bound binEntropy (1 - P_succ) <= 1, and
+    certifies the secp256k1 budget floor using the exact baseline ratio
+    B_0 / v = 39255168 / 1392608 from arXiv:2611.31585 Tables 2–3.
+    (3) Theorem 3 (`sharpened_adaptive_multirun_bound`) formalizes the POVM
+    off-diagonal trace bound |Tr(M (rho_d - sigma))| <= q_d for real symmetric
+    POVM effects 0 <= M <= I (characterized quadratically via 0 <= v^T M v <=
+    ||v||^2); the same 2x bound extends identically to complex Hermitian POVMs
+    via Re(M_jk). The adaptive hybrid sum step is stated as an abstract
+    telescoping inequality P_succ <= K/r + sum_j delta_j.
+    (4) Theorem 4 (`unit_orbit_and_mixed_radix_eisenstein_tables`) models
+    Z[omega] concretely as Z x Z with explicit Eisenstein multiplication
+    eisenMul and models Z[omega]/(2^W) as ZMod (2^W) x ZMod (2^W), proving
+    surjectivity and exact kernel characterization of the CRT map into
+    ZMod 7 x (ZMod (2^W) x ZMod (2^W)) without invoking abstract quotient-ring
+    machinery.
+    (5) Theorem 5 (`coherent_outcome_lower_bound_and_coupling`) formalizes
+    arXiv:2611.31585 Lemmas 1 and 2 at the finite-sample amplitude and
+    sub-probability distribution level (modeling the uniform-operand property
+    E[N_DO] = f_DO, E[N_P] = f_P as explicit hypotheses rather than replaying
+    256-bit reversible gate streams).
+    (6) Theorem 6 (`flagged_run_decoder_certification`) formalizes exact
+    without-replacement flagging monotonicity, binomial/multinomial stochastic
+    dominance, and harness dominance over finite counts; the statistical
+    Monte Carlo confidence intervals for phi_LB and f_good are outside scope.
+    (7) Theorems 7, 8, and 9 state the general group/field/lattice theorems for
+    any prime r (with Nat.Prime r as hypothesis) and prove the concrete
+    secp256k1 numerical certifications unconditionally for secp256k1_r;
+    primality of secp256k1_r and the curve group order identity
+    |E(F_p)| = secp256k1_r are not formalized. In Theorem 9, the (n+1)-
+    dimensional scaled lattice bound requires the sharp non-vacuity hypothesis
+    T < r * W (since (0, ..., 0, r * W) always lies in Lambda(z, r, W)), while
+    the concrete secp256k1 LLL + Babai certifications use the n-dimensional HNP
+    lattice Lambda_z where no (0, ..., 0, r * W) vector exists.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Verified locally under Lean 4.35.0 with `lake build --wfail` (0 errors,
+    0 warnings), `#print axioms` on all nine compared declarations (strictly
+    `[propext, Classical.choice, Quot.sound]`), forbidden-token and v0.4 schema
+    cross-field checks, and `lake comparator --config comparator.json
+    --paranoid --inadvisably-no-sandbox` (`Your solution is okay!`; separate
+    from any Palomar Registry verification).
+
+alignment:
+  namespace: "ShorECDLPLimits"
+  statements:
+    - source: "Theorem 1 (Mixed: Formalizes arXiv:2611.31585 Thm 1 & Cor 2 + Original Arbitrary-Group & Composite-Modulus Holevo Master)"
+      lean: "ShorECDLPLimits.collision_multiplicity_holevo_master"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (Formalizes arXiv:2611.31585 Cor 1 List-Decoding Fano & App. A.5 Convex Budget Vertex Extremality + secp256k1 Floor)"
+      lean: "ShorECDLPLimits.fano_multirun_and_convex_budget_frontier"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 3 (Factor-of-2 Sharpened Adaptive Multi-Run Bound K/r + R(N-1)/(2r) with Exact N=2 POVM Tightness, Halving arXiv:2611.31585 Thm 2)"
+      lean: "ShorECDLPLimits.sharpened_adaptive_multirun_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (Formalizes arXiv:2611.31585 §5.2 & App. D Eisenstein Unit-Orbit [10924, 43692] & Mixed-Radix [19116] Table Cardinalities)"
+      lean: "ShorECDLPLimits.unit_orbit_and_mixed_radix_eisenstein_tables"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (Formalizes arXiv:2611.31585 Lemmas 1–2: Coherent Outcome Lower Bound, Root-Sign Parseval, & Explicit Ideal-Run Coupling)"
+      lean: "ShorECDLPLimits.coherent_outcome_lower_bound_and_coupling"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 (Formalizes arXiv:2611.31585 Thm 3 & App. B.3–B.4: Flagging Monotonicity, Multinomial Dominance, & Harness Dominance)"
+      lean: "ShorECDLPLimits.flagged_run_decoder_certification"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 7 (Exact Incomplete-Weierstrass Affine Exception Propagation 3/r, <= 3L/r, Pure-State Trace Distance, & secp256k1 < 2^(-122) — Closes Caveat #3)"
+      lean: "ShorECDLPLimits.exact_weierstrass_affine_exception_propagation"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 8 (Unconditional Zero-Heuristic BDD/CVP Unique Recovery & secp256k1 >= 1 - 2^(-20) Certifications — Closes Caveat #2 for Exact CVP)"
+      lean: "ShorECDLPLimits.unconditional_bdd_cvp_unique_recovery"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 9 (Unconditional Zero-Heuristic Polynomial-Time LLL + Babai Recovery: Babai 1986, LLL Lovász Bound, HNP lambda_1 Bounds, & secp256k1 >= 1 - 2^(-20) — Closes Caveat #2 for Polytime Decoding)"
+      lean: "ShorECDLPLimits.unconditional_lll_babai_polytime_recovery"
+      module: "Solution"
+      status: "proved"

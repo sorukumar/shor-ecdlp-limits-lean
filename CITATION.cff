@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using the metadata below."
+title: "Fundamental Limits of Single-Run Shor, 2x Sharpened Adaptive Floors, 6-Symmetry Windowing, and Non-Heuristic Lattice/Exception Certification (Lean 4 Formalization)"
+type: software
+version: "v1.0.0"
+date-released: 2026-12-16
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/shor-ecdlp-limits-lean"
+url: "https://sorukumar.com/"
+license: Apache-2.0
+abstract: >-
+  Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving nine unconditional
+  theorems on information-theoretic limits of single- and multi-run linear Shor algorithms,
+  Eisenstein 6-symmetry unit-orbit and mixed-radix windowing, coherent approximate-addition
+  certificates, flagged-run decoding, and non-heuristic elliptic-curve exception and lattice
+  recovery in relation to Guang, Xiong, Chen, and Gao (arXiv:2611.31585):
+  four formalizations of arXiv:2611.31585 (Theorems 2, 4, 5, and 6: multi-run list-decoding
+  Fano frontier and convex budget vertex extremality with secp256k1 floor D > 258.9 bits at R = 55;
+  Eisenstein Z[omega]/(2^W) and mixed-radix Z[omega]/(q * 2^W) orbit counts 10924, 43692, and 19116;
+  coherent outcome lower bound Lemma 1, root-sign Parseval identity, and ideal-run coupling Lemma 2;
+  and without-replacement flagging monotonicity, Theorem 3 multinomial dominance, and harness
+  dominance); one mixed theorem combining arXiv:2611.31585 Theorem 1 and Corollary 2 with an
+  original arbitrary-group and composite-modulus Holevo collision-multiplicity master bound
+  (Theorem 1); and four original theorems (Theorems 3, 7, 8, and 9: a factor-of-2 sharpened
+  adaptive multi-run distinguishing bound K/r + R(N-1)/(2r) with exact N=2 POVM tightness;
+  exact incomplete-Weierstrass affine exception propagation 3/r and pure-state trace-distance
+  certification < 2^(-122) on secp256k1 for L <= 32; unconditional zero-heuristic BDD/CVP unique
+  recovery on secp256k1 at n = 19, 20, 28, and 34 with probability >= 1 - 2^(-20); and
+  unconditional polynomial-time LLL + Babai exact recovery on secp256k1 at n = 25 with
+  probability >= 1 - 2^(-20) for both delta = 39/40 and classical delta = 3/4).
+keywords:
+  - Shor's Algorithm
+  - Elliptic Curve Discrete Logarithm Problem
+  - secp256k1
+  - Holevo Information
+  - Fano Inequality
+  - Eisenstein Integers
+  - LLL Lattice Reduction
+  - Babai Nearest-Plane Algorithm
+  - Hidden Number Problem
+  - Lean 4
+  - Formal Verification
+  - Mathlib

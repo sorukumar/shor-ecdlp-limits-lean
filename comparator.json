@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShorECDLPLimits.collision_multiplicity_holevo_master",
+    "ShorECDLPLimits.fano_multirun_and_convex_budget_frontier",
+    "ShorECDLPLimits.sharpened_adaptive_multirun_bound",
+    "ShorECDLPLimits.unit_orbit_and_mixed_radix_eisenstein_tables",
+    "ShorECDLPLimits.coherent_outcome_lower_bound_and_coupling",
+    "ShorECDLPLimits.flagged_run_decoder_certification",
+    "ShorECDLPLimits.exact_weierstrass_affine_exception_propagation",
+    "ShorECDLPLimits.unconditional_bdd_cvp_unique_recovery",
+    "ShorECDLPLimits.unconditional_lll_babai_polytime_recovery"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

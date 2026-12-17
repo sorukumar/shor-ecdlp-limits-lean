@@ -1,0 +1,26 @@
+{
+  "title": "Fundamental Limits of Single-Run Shor, 2x Sharpened Adaptive Floors, 6-Symmetry Windowing, and Non-Heuristic Lattice/Exception Certification (Lean 4 Formalization)",
+  "description": "Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving nine unconditional theorems on information-theoretic limits of linear Shor runs, Eisenstein 6-symmetry windowing, coherent approximate-addition certificates, flagged-run decoding, and non-heuristic elliptic-curve exception and lattice recovery in relation to Guang, Xiong, Chen, and Gao (arXiv:2611.31585). Of the nine compared theorems, four formalize results from arXiv:2611.31585 (Theorems 2, 4, 5, and 6), one combines arXiv:2611.31585 Theorem 1 and Corollary 2 with an original arbitrary-group and composite-modulus Holevo collision-multiplicity master bound (Theorem 1), and four are original theorems (Theorems 3, 7, 8, and 9): (1) exact matrix Renyi-2 trace identity Tr(rho_d^2 sigma^{-1}) = 1 + x_d, spectral closed form D(rho_d || sigma) = sum_k pi_k log(W_{F(k)} / pi_k) <= log(1 + x_d), arbitrary-group master bound, and corollaries for prime fields, affine quotients Gamma, and composite cyclic groups ZMod M; (2) binary entropy <= 1, list-decoding Fano inequality, convexity and polytope vertex extremality of the per-run budget, and secp256k1 budget-floor certification (D > 258.9 bits at R = 55; leftover + 2^40 zero-volume runs < 2^(-70) bits); (3) original factor-of-2 sharpened adaptive multi-run bound P_succ <= K/r + R(N-1)/(2r) via off-diagonal POVM trace bound |Tr(M(rho_d - sigma))| <= q_d with exact N=2 tightness; (4) Eisenstein unit-orbit and mixed-radix table cardinalities (4^W - 4)/6 + 2 (10924 at W=8, 43692 at W=9) and (7*4^W - 4)/6 + 2 (19116 at W=7) with explicit CRT surjection and kernel; (5) coherent branch phase identity, Jensen outcome lower bound Lemma 1, ZMod r Parseval identity for root-sign last additions, and explicit ideal-run coupling Lemma 2; (6) exact without-replacement flagging monotonicity q(b-1, R'-1) <= q(b, R'), binomial and multinomial worst-case flagging dominance, Theorem 3 failure bound, and arbitrary good-subset harness dominance; (7) original exact incomplete-Weierstrass affine exception count 3/r, L-addition path bound <= 3L/r, pure-state trace-distance propagation (conditioned, orthogonal, and adversarial), and secp256k1 bound < 2^(-122) for L <= 32; (8) original unconditional zero-heuristic BDD/CVP unique recovery bound (r-1)*((4E+1)/r)^n with secp256k1 certification >= 1 - 2^(-20) at (n=19, E<=r/2^17), (n=20, E<=r/2^16), (n=28, E<=r/2^12), and (n=34, E<=r/2^11); and (9) original unconditional polynomial-time LLL + Babai recovery combining Babai's nearest-plane theorem (1986), LLL Lovasz lower bound, and unconditional shortest-vector bounds for both Lambda(z, r, W) and Lambda_z, certifying secp256k1 recovery >= 1 - 2^(-20) at (n=25, E<=r/2^22, delta=39/40) and (n=25, E<=r/2^29, delta=3/4).",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Kumar, Saurabh",
+      "orcid": "0009-0004-7944-3492"
+    }
+  ],
+  "keywords": [
+    "Shor's Algorithm",
+    "Elliptic Curve Discrete Logarithm Problem",
+    "secp256k1",
+    "Holevo Information",
+    "Fano Inequality",
+    "Eisenstein Integers",
+    "LLL Lattice Reduction",
+    "Babai Nearest-Plane Algorithm",
+    "Hidden Number Problem",
+    "Lean 4",
+    "Formal Verification",
+    "Mathlib"
+  ]
+}
