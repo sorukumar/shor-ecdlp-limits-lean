@@ -260,7 +260,7 @@ theorem unconditional_bdd_cvp_unique_recovery :
         ((secp256k1_r - 1 : ℕ) : ℝ) * (((4 * E + 1 : ℕ) : ℝ) / (secp256k1_r : ℝ)) ^ 34 ≤ (2 : ℝ) ^ (-20 : ℤ)) := by sorry
 
 open Classical in
-/-- **Theorem 9.** Unconditional polynomial-time LLL + Babai recovery (original; closes Caveat #2 for polytime LLL+Babai). -/
+/-- **Theorem 9.** Babai nearest-plane recovery, LLL Lovász bound, and zero-heuristic HNP bounds (for any `δ`-LLL-reduced basis; runtime not formalized). -/
 theorem unconditional_lll_babai_polytime_recovery :
     (∀ {m : ℕ} (b : Fin m → EuclideanSpace ℝ (Fin m)), (∀ j : Fin m, gsVec b j.val ≠ 0) →
         ∀ (a : Fin m → ℤ) (e : EuclideanSpace ℝ (Fin m)),

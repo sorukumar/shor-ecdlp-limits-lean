@@ -29,8 +29,9 @@ abstract: >-
   exact incomplete-Weierstrass affine exception propagation 3/r and pure-state trace-distance
   certification < 2^(-122) on secp256k1 for L <= 32; unconditional zero-heuristic BDD/CVP unique
   recovery on secp256k1 at n = 19, 20, 28, and 34 with probability >= 1 - 2^(-20); and
-  unconditional polynomial-time LLL + Babai exact recovery on secp256k1 at n = 25 with
-  probability >= 1 - 2^(-20) for both delta = 39/40 and classical delta = 3/4).
+  zero-heuristic Babai nearest-plane + LLL Lovasz and HNP lattice recovery bounds on
+  secp256k1 at n = 25 with probability >= 1 - 2^(-20) for delta = 39/40 and delta = 3/4
+  (assuming an already delta-LLL-reduced basis; LLL runtime and Nat.Prime secp256k1_r outside scope)).
 keywords:
   - Shor's Algorithm
   - Elliptic Curve Discrete Logarithm Problem

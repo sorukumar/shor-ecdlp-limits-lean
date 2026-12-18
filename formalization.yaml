@@ -8,18 +8,17 @@ project:
     non-heuristic recovery bounds to ground post-quantum migration timelines
     and security margins for elliptic-curve infrastructure such as secp256k1.
     Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving nine
-    unconditional theorems on information-theoretic limits of single- and
-    multi-run linear Shor algorithms, Eisenstein 6-symmetry unit-orbit and
-    mixed-radix windowing, coherent approximate-addition certificates,
-    flagged-run decoding, and non-heuristic elliptic-curve exception and
-    lattice recovery in relation to Guang, Xiong, Chen, and Gao
-    (arXiv:2611.31585). Of the nine compared theorems, four formalize results
-    from arXiv:2611.31585 (Theorems 2, 4, 5, and 6), one combines
-    arXiv:2611.31585 Theorem 1 and Corollary 2 with an original arbitrary-group
-    and composite-modulus collision-multiplicity Holevo master bound
-    (Theorem 1), and four are original theorems (Theorems 3, 7, 8, and 9) that
-    also close Caveats #2 and #3 of the companion formalization
-    windowed-shor-ecc-lean (shor-windowed-priming-lean).
+    theorems on information-theoretic limits of single- and multi-run linear
+    Shor algorithms, Eisenstein 6-symmetry unit-orbit and mixed-radix
+    windowing, coherent approximate-addition certificates, flagged-run decoding,
+    and non-heuristic elliptic-curve exception and lattice recovery in
+    relation to Guang, Xiong, Chen, and Gao (arXiv:2611.31585), Babai (1986),
+    and Lenstra-Lenstra-Lovasz (1982). Because this mixed formalization adapts
+    and extends published work alongside additional bounds and certifications,
+    the registry origin is source-based (priority relative to prior literature
+    is unknown where literature comparison does not establish it). Primality
+    of secp256k1_r, |E(F_p)| = secp256k1_r, and LLL basis-reduction runtime
+    are outside formal scope.
     Mixed theorem (1 theorem):
     (1) `collision_multiplicity_holevo_master`: proves the exact matrix
     Renyi-2 trace identity Tr(rho_d^2 sigma^(-1)) = 1 + x_d, the exact spectral
@@ -82,10 +81,11 @@ project:
     (n = 19, E <= r/2^17), (n = 20, E <= r/2^16), (n = 28, E <= r/2^12), and
     (n = 34, E <= r/2^11);
     (9) `unconditional_lll_babai_polytime_recovery`: closes Caveat #2 for
-    polynomial-time LLL + Babai decoding with zero Gaussian heuristic,
+    LLL-reduced Babai decoding with zero Gaussian heuristic (assuming an already
+    delta-LLL-reduced basis; LLL reduction runtime is not formalized),
     formalizing Gram-Schmidt orthogonalization and Babai's nearest-plane
     algorithm (1986) in EuclideanSpace R (Fin m), proving Babai exact recovery,
-    the LLL Lovasz lower bound, unconditional shortest-vector bounds on both
+    the LLL Lovasz lower bound, zero-heuristic shortest-vector bounds on both
     Lambda(z, r, W) (0 < T < min(r, rW)) and the n-dimensional HNP lattice
     Lambda_z (0 < T < r), and concrete secp256k1 LLL + Babai recovery
     certification >= 1 - 2^(-20) at (n = 25, E <= r/2^22, delta = 39/40) and
@@ -97,36 +97,16 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Fundamental Limits of Single-Run Shor, 2x Sharpened Adaptive Floors, 6-Symmetry Windowing, and Non-Heuristic Lattice/Exception Certification (original proofs and Lean 4 formalization)"
-    authors:
-      - "Saurabh Kumar"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). First presentation
-      and machine-checked proof of the original results in this submission:
-      (i) the arbitrary-group and composite cyclic-group ZMod M collision-
-      multiplicity Holevo master bound and operator-free spectral proof in
-      Theorem 1; (ii) the factor-of-2 sharpened adaptive multi-run POVM bound
-      P_succ <= K/r + R(N - 1)/(2r) with exact N = 2 tightness in Theorem 3;
-      (iii) exact incomplete-Weierstrass affine exception propagation (3/r,
-      3L/r, conditioned/orthogonal/adversarial pure-state trace-distance bounds,
-      and secp256k1 < 2^(-122) certification) in Theorem 7; (iv) unconditional
-      zero-heuristic BDD/CVP unique recovery and secp256k1 certifications in
-      Theorem 8; and (v) unconditional zero-heuristic polynomial-time LLL +
-      Babai recovery bounds on both Lambda(z, r, W) and Lambda_z with secp256k1
-      certifications in Theorem 9.
-    author_endorsement: "participated"
   - title: "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1"
     authors:
       - "Yicheng Guang"
       - "Yuliang Xiong"
       - "Yueqi Chen"
       - "Xun Gao"
-    id: "arXiv:2611.31585"
+    id: "https://arxiv.org/abs/2611.31585"
     type: "paper"
     location: "Sections 3 and 5; Theorems 1–3; Corollaries 1–2; Lemmas 1–2; Appendices A, B, and D"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
       Primary paper formalized across Theorems 1, 2, 4, 5, and 6 (and strictly
       sharpened by a factor of 2 in Theorem 3): Theorem 1 formalizes Theorem 1
@@ -145,7 +125,7 @@ sources:
     id: "doi:10.1007/BF02579403"
     type: "paper"
     location: "Combinatorica 6(1), 1–13 (1986); formalized in Theorem 9, conjunct 1"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       Introduced the nearest-plane algorithm and its exact recovery condition
       |inner e b*_j| < (1/2) ||b*_j||^2, formalized inside Theorem 9 conjunct 1
@@ -160,7 +140,7 @@ sources:
     id: "doi:10.1007/BF01457454"
     type: "paper"
     location: "Mathematische Annalen 261, 515–534 (1982); Lovász lower bound formalized in Theorem 9, conjunct 2"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       Introduced LLL lattice basis reduction; Theorem 9 conjunct 2 formalizes
       the Lovasz Gram-Schmidt norm lower bound ||b*_j||^2 >= alpha^(-j)
@@ -229,11 +209,11 @@ classification:
 status:
   scope: >-
     Complete, sorry-free formalization of all nine compared theorems in Lean
-    4.35.0 + Mathlib: four formalizations of arXiv:2611.31585 (Theorems 2, 4,
-    5, and 6), one mixed theorem combining arXiv:2611.31585 Theorem 1 &
-    Corollary 2 with an original arbitrary-group and composite-modulus Holevo
-    master bound (Theorem 1), and four original theorems (Theorems 3, 7, 8,
-    and 9).
+    4.35.0 + Mathlib (source-based provenance; priority unknown where
+    literature comparison does not establish it): formalizes and adapts
+    arXiv:2611.31585 across Theorems 1-6, formalizes Babai (1986) and LLL
+    (1982) in Theorem 9, and adds group-exception and HNP lattice bounds in
+    Theorems 7-9.
     Not formalized: primality of secp256k1_r, the curve group order identity
     |E(F_p)| = secp256k1_r, general non-diagonal matrix logarithm / Klein's
     inequality D(rho_bar || sigma) >= 0 (Theorem 1 proves the exact spectral
@@ -430,7 +410,7 @@ alignment:
       lean: "ShorECDLPLimits.unconditional_bdd_cvp_unique_recovery"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 9 (Unconditional Zero-Heuristic Polynomial-Time LLL + Babai Recovery: Babai 1986, LLL Lovász Bound, HNP lambda_1 Bounds, & secp256k1 >= 1 - 2^(-20) — Closes Caveat #2 for Polytime Decoding)"
+    - source: "Theorem 9 (Formalizes Babai 1986 & LLL 1982 Lovász Bound + Zero-Heuristic HNP lambda_1 Bounds & secp256k1 >= 1 - 2^(-20) for Given LLL-Reduced Basis; Runtime Not Formalized)"
       lean: "ShorECDLPLimits.unconditional_lll_babai_polytime_recovery"
       module: "Solution"
       status: "proved"
